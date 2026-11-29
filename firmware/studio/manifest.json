@@ -2,15 +2,15 @@
  "schema": "s2ota-studio-1",
  "targets": {
   "main_switch2": {
-   "url": "studio_std37.s2e",
-   "version": "SW2-std-37",
-   "description": "Studio V2 build 37. Everything from build 36, plus one change: when a heat-up stalls below your temperature and the rescue push kicks in, the push now stops 5 F under your temperature instead of 3 F, so it overshoots less. If a heat-up does not stall, build 37 heats the same as build 36. No full-power start. The safety ceilings are unchanged. Tested in emulation; your first dabs on it are its first real runs. If anything feels off, install build 36 from this list.",
-   "checksum": "3c5c15864f806e85867bfc7f6f5a5b04effd77185d325b46fe726ec0b6012fac",
+   "url": "studio_std38.s2e",
+   "version": "SW2-std-38",
+   "description": "Everything from build 37, plus: the red light on the side now fills from the temperature you started at, so it shows how far the heat-up really is, and turns green only when the device is truly ready.",
+   "checksum": "222fa05dd1b80648c787fa981c066204a925724845234ff7a4355ef276e07425",
    "mandatory": false,
    "base": "SW2-260929",
    "size": 191096,
-   "display_name": "Studio V2 · build 37",
-   "level": 37,
+   "display_name": "Studio V2 · build 38",
+   "level": 38,
    "beta_only": true,
    "locked": true
   },
@@ -187,6 +187,19 @@
    "size": 191096,
    "display_name": "Studio V2 · build 36",
    "level": 36,
+   "beta_only": true,
+   "locked": true
+  },
+  "main_switch2_build37": {
+   "url": "studio_std37.s2e",
+   "version": "SW2-std-37",
+   "description": "Studio V2 build 37. Everything from build 36, plus one change: when a heat-up stalls below your temperature and the rescue push kicks in, the push now stops 5 F under your temperature instead of 3 F, so it overshoots less. If a heat-up does not stall, build 37 heats the same as build 36. No full-power start. The safety ceilings are unchanged. Tested in emulation; your first dabs on it are its first real runs. If anything feels off, install build 36 from this list.",
+   "checksum": "3c5c15864f806e85867bfc7f6f5a5b04effd77185d325b46fe726ec0b6012fac",
+   "mandatory": false,
+   "base": "SW2-260929",
+   "size": 191096,
+   "display_name": "Studio V2 · build 37",
+   "level": 37,
    "beta_only": true,
    "locked": true
   }
