@@ -1,4 +1,5 @@
 # Changelog
+## Hot Drop setting, Go Heated color in Wait for Heat, Light Studio taps save to the device — 2026-11-30
 ## Insert Lab: measure how your sapphire follows the heat — 2026-11-26
 ## Light Studio — 2026-11-26
 ## The heat replay starts when your device is ready, and the app follows your device's buttons — 2026-11-26
