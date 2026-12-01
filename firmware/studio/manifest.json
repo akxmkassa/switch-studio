@@ -2,15 +2,15 @@
  "schema": "s2ota-studio-1",
  "targets": {
   "main_switch2": {
-   "url": "studio_std40.s2e",
-   "version": "SW2-std-40",
-   "description": "Hot Drop: after six clicks the device heats, holds your first temperature and starts the curve when you press. The ring's red fill tracks real heat progress. Same heat control and safety limits as build 38.",
-   "checksum": "a358ef3ce22ca5be918296b28bdc4e6a407c5ce915e1dc5b59e8d3fe5ca53117",
+   "url": "studio_std41.s2e",
+   "version": "SW2-std-41",
+   "description": "Holds its heat better when you start warm: the heat law pushes harder near the target, so the dip after a warm start is smaller. Everything in build 40 stays.",
+   "checksum": "32d380ce5faa7ccbe3c8a1b938fe7176df2232f8a72d3d47cf8552d005cd0d12",
    "mandatory": false,
    "base": "SW2-260929",
    "size": 191096,
-   "display_name": "Studio V2 · build 40",
-   "level": 40,
+   "display_name": "Studio V2 · build 41",
+   "level": 41,
    "beta_only": true,
    "locked": true
   },
@@ -213,6 +213,19 @@
    "size": 191096,
    "display_name": "Studio V2 · build 38",
    "level": 38,
+   "beta_only": true,
+   "locked": true
+  },
+  "main_switch2_build40": {
+   "url": "studio_std40.s2e",
+   "version": "SW2-std-40",
+   "description": "Hot Drop: after six clicks the device heats, holds your first temperature and starts the curve when you press. The ring's red fill tracks real heat progress. Same heat control and safety limits as build 38.",
+   "checksum": "a358ef3ce22ca5be918296b28bdc4e6a407c5ce915e1dc5b59e8d3fe5ca53117",
+   "mandatory": false,
+   "base": "SW2-260929",
+   "size": 191096,
+   "display_name": "Studio V2 · build 40",
+   "level": 40,
    "beta_only": true,
    "locked": true
   }
