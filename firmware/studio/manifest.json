@@ -2,15 +2,15 @@
   "schema": "s2ota-studio-1",
   "targets": {
     "main_switch2": {
-      "url": "studio_std41.s2e",
-      "version": "SW2-std-41",
-      "description": "Holds its heat better when you start warm: the heat law pushes harder near the target, so the dip after a warm start is smaller. Everything in build 40 stays.",
-      "checksum": "32d380ce5faa7ccbe3c8a1b938fe7176df2232f8a72d3d47cf8552d005cd0d12",
+      "url": "studio_std42.s2e",
+      "version": "SW2-std-42",
+      "description": "Buzzes as soon as two readings in a row are within 5 F of your set temperature, and an overshoot always counts as ready, so it never holds the buzz while the chamber runs hot. Everything in build 41 is kept; build 41 stays as the fallback.",
+      "checksum": "cd7299807bf3bfbf0a93338ef365feedfcef3950132dcf0103276a3667aef383",
       "mandatory": false,
       "base": "SW2-260929",
       "size": 191096,
-      "display_name": "Studio V2 · build 41",
-      "level": 41,
+      "display_name": "Studio V2 · build 42",
+      "level": 42,
       "beta_only": true,
       "locked": true,
       "public": true
@@ -227,6 +227,20 @@
       "size": 191096,
       "display_name": "Studio V2 · build 40",
       "level": 40,
+      "beta_only": true,
+      "locked": true,
+      "public": true
+    },
+    "main_switch2_build41": {
+      "url": "studio_std41.s2e",
+      "version": "SW2-std-41",
+      "description": "Holds its heat better when you start warm: the heat law pushes harder near the target, so the dip after a warm start is smaller. Everything in build 40 stays.",
+      "checksum": "32d380ce5faa7ccbe3c8a1b938fe7176df2232f8a72d3d47cf8552d005cd0d12",
+      "mandatory": false,
+      "base": "SW2-260929",
+      "size": 191096,
+      "display_name": "Studio V2 · build 41",
+      "level": 41,
       "beta_only": true,
       "locked": true,
       "public": true
