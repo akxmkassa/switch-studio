@@ -2,15 +2,15 @@
   "schema": "s2ota-studio-1",
   "targets": {
     "main_switch2": {
-      "url": "studio_std42.s2e",
-      "version": "SW2-std-42",
-      "description": "Buzzes as soon as two readings in a row are within 5 F of your set temperature, and an overshoot always counts as ready, so it never holds the buzz while the chamber runs hot. Everything in build 41 is kept; build 41 stays as the fallback.",
-      "checksum": "cd7299807bf3bfbf0a93338ef365feedfcef3950132dcf0103276a3667aef383",
+      "url": "studio_std43.s2e",
+      "version": "SW2-std-43",
+      "description": "Hot Drop says on or off with a buzz: one buzz when 6 clicks turn it on, two when they turn it off, even with Haptics off in the app. Everything in build 42 is kept; build 42 stays as the fallback.",
+      "checksum": "89665a7f43f7a6d3383cce9ef15065103c39d15d7b71970e8814679b61b8e0ef",
       "mandatory": false,
       "base": "SW2-260929",
       "size": 191096,
-      "display_name": "Studio V2 · build 42",
-      "level": 42,
+      "display_name": "Studio V2 · build 43",
+      "level": 43,
       "beta_only": true,
       "locked": true,
       "public": true
@@ -241,6 +241,20 @@
       "size": 191096,
       "display_name": "Studio V2 · build 41",
       "level": 41,
+      "beta_only": true,
+      "locked": true,
+      "public": true
+    },
+    "main_switch2_build42": {
+      "url": "studio_std42.s2e",
+      "version": "SW2-std-42",
+      "description": "Buzzes as soon as two readings in a row are within 5 F of your set temperature, and an overshoot always counts as ready, so it never holds the buzz while the chamber runs hot. Everything in build 41 is kept; build 41 stays as the fallback.",
+      "checksum": "cd7299807bf3bfbf0a93338ef365feedfcef3950132dcf0103276a3667aef383",
+      "mandatory": false,
+      "base": "SW2-260929",
+      "size": 191096,
+      "display_name": "Studio V2 · build 42",
+      "level": 42,
       "beta_only": true,
       "locked": true,
       "public": true
