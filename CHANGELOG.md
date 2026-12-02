@@ -1,4 +1,5 @@
 # Changelog
+## Connecting works the first time more often, especially on iPhone — 2026-12-02
 ## The Studio update is open to every Switch 2 — 2026-12-01
 ## The heater law is always on from build 38 — 2026-12-01
 ## Hot Drop setting, Go Heated color in Wait for Heat, Light Studio taps save to the device — 2026-11-30
