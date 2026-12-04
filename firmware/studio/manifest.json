@@ -272,20 +272,6 @@
       "beta_only": true,
       "locked": true,
       "public": true
-    },
-    "main_switch2_build44": {
-      "url": "studio_std44.s2e",
-      "version": "SW2-std-44",
-      "description": "Studio V2 for the newest Dr. Dabber firmware: each profile keeps its own standby, heating and heated lights with custom colours, and an overshooting start is checked three times before the ready buzz",
-      "checksum": "ffe5dbfd541328e3b3136edb4fc9816e61b336b50ce3a040f588d749afb03473",
-      "mandatory": false,
-      "base": "SW2-261202",
-      "size": 192844,
-      "display_name": "Studio V2 · build 44",
-      "level": 44,
-      "beta_only": true,
-      "locked": true,
-      "public": true
     }
   }
 }
