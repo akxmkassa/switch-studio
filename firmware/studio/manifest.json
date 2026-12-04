@@ -288,6 +288,21 @@
       "public": true,
       "from_bases": ["SW2-260929"],
       "from_min_level": 40
+    },
+    "main_switch2_build47": {
+      "url": "studio_std47.s2e",
+      "version": "SW2-std-47",
+      "description": "Studio V2 beta: a profile's own light look shows the moment you select it and stays lit until the device shuts off, you change profile or power off. Everything in build 44 is kept; build 44 stays as the fallback.",
+      "checksum": "283e6b2cad9e4e28ad1641507033432cd69b7caadc9ae975990eb0c31bada517",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio V2 · build 47",
+      "level": 47,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": ["SW2-260929"],
+      "from_min_level": 40
     }
   }
 }

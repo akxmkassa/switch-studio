@@ -1,4 +1,6 @@
 # Changelog
+## A shorter Settings screen and a clearer hint on Home — 2026-12-04
+## Profile lights, a Settings guide and full screen on iPhone — 2026-12-04
 ## Hot Drop buzzes once for on and twice for off, and the app shows its wait — 2026-12-02
 ## Connecting works the first time more often, especially on iPhone — 2026-12-02
 ## The Studio update is open to every Switch 2 — 2026-12-01
