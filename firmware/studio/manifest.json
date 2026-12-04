@@ -285,7 +285,9 @@
       "level": 44,
       "beta_only": true,
       "locked": true,
-      "public": true
+      "public": true,
+      "from_bases": ["SW2-260929"],
+      "from_min_level": 40
     }
   }
 }
