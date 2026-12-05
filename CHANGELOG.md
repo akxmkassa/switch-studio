@@ -1,4 +1,6 @@
 # Changelog
+## Version 1 UI/UX Polish, Real-Time 3D Sync, & Debloat — 2026-12-04
+## Profile cards scroll cleanly, and a tidier Firmware section — 2026-12-04
 ## A shorter Settings screen and a clearer hint on Home — 2026-12-04
 ## Profile lights, a Settings guide and full screen on iPhone — 2026-12-04
 ## Hot Drop buzzes once for on and twice for off, and the app shows its wait — 2026-12-02

@@ -303,6 +303,21 @@
       "locked": true,
       "from_bases": ["SW2-260929"],
       "from_min_level": 40
+    },
+    "main_switch2_build50": {
+      "url": "studio_std50.s2e",
+      "version": "SW2-std-50",
+      "description": "Studio Version 1 beta: boots straight to Profile 1's own look with zero default standby, adds native off-phone Cooled Alert white flash at your tuned temperature, and keeps all build 47 and build 44 features.",
+      "checksum": "cef7fb28bf6a9fdd8601fd8a51d1f7919d675570198d4c34ddb737cd9838f7b5",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio · Version 1",
+      "level": 50,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": ["SW2-260929"],
+      "from_min_level": 40
     }
   }
 }
