@@ -286,7 +286,9 @@
       "beta_only": true,
       "locked": true,
       "public": true,
-      "from_bases": ["SW2-260929"],
+      "from_bases": [
+        "SW2-260929"
+      ],
       "from_min_level": 40
     },
     "main_switch2_build47": {
@@ -301,7 +303,9 @@
       "level": 47,
       "beta_only": true,
       "locked": true,
-      "from_bases": ["SW2-260929"],
+      "from_bases": [
+        "SW2-260929"
+      ],
       "from_min_level": 40
     },
     "main_switch2_build50": {
@@ -316,7 +320,26 @@
       "level": 50,
       "beta_only": true,
       "locked": true,
-      "from_bases": ["SW2-260929"],
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40
+    },
+    "main_switch2_build51": {
+      "url": "studio_std51.s2e",
+      "version": "SW2-std-51",
+      "description": "Studio Version 1 (build 51): Fire and +/- button LEDs now stay lit in standby matching your active light with custom Match/Custom/Off control, cold boot starts on your standby light while picking a Vapor Profile holds its look all session, and Light Studio can display your standby light live anytime. Keeps all build 50, 47 and 44 features with 0 heater bytes changed.",
+      "checksum": "3cd5bb3c4c53821399d3ebb82ee990550b727f5f185734124226f859d59d1f5e",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio · Version 1",
+      "level": 51,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
       "from_min_level": 40
     }
   }
