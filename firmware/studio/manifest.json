@@ -341,6 +341,23 @@
         "SW2-260929"
       ],
       "from_min_level": 40
+    },
+    "main_switch2_build52": {
+      "url": "studio_std52.s2e",
+      "version": "SW2-std-52",
+      "description": "Studio Version 1 (build 52): instant first-click +/- profile switching from standby after any idle duration, zero-flash live light preview while editing, and single-frame fast look saves under 150 ms. Keeps all build 51, 50, 47 and 44 features with 0 heater bytes changed.",
+      "checksum": "2934b27dc894ee3d81b5f70eb9d86b2b119da8f53d948634965f973d8c5960e2",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio · Version 1",
+      "level": 52,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40
     }
   }
 }
