@@ -405,10 +405,10 @@
       "from_min_level": 40
     },
     "main_switch2_build55": {
-      "url": "studio_std53.s2e",
+      "url": "studio_std55.s2e",
       "version": "SW2-std-55",
-      "description": "Studio Version 1 (build 53): thermal control upgrade built on build 52 \u2014 tenths-degree predictive approach taper (-52% to -65% start overshoot with zero speed loss), feed-forward curve tracking with legacy Fast-Descent bounce fix (-51% to -60% tighter descents), pull-end back-off (-52% max pull rebound), and +42.5 F sensor glitch guard. Keeps all build 52, 51, 50, 47 and 44 features and all five 650 F ceilings untouched. EMU-verified (REAL n=0); code-gated beta test.",
-      "checksum": "78fa23c4f9c175944b278570fa47565c005bfd0b75292591704e7581b36cdc29",
+      "description": "Studio Version 1 (build 55): zero-stall predictive pre-ready heat-up + fast-brake (15/15 EMU <=2.92 F overshoot across Sapphire, Sapphire Plus, Quartz & Titanium), post-ready A+C + H4, H8 +42.5 F spike guard, and read-only H7 0xE9 back-end telemetry. Keeps all build 52/53 lighting features and all five 650 F ceilings untouched.",
+      "checksum": "e15172523e8b55d5ed73ff8a53326982643d115decace6d589d3585ef91b56d2",
       "mandatory": false,
       "base": "SW2-261202",
       "size": 192844,
@@ -419,10 +419,7 @@
       "from_bases": [
         "SW2-260929"
       ],
-      "from_min_level": 40,
-      "file": "studio_std55.s2e",
-      "sha256": "e15172523e8b55d5ed73ff8a53326982643d115decace6d589d3585ef91b56d2",
-      "public": false
+      "from_min_level": 40
     }
   }
 }
