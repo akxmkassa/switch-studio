@@ -447,6 +447,23 @@
         "SW2-260929"
       ],
       "from_min_level": 40
+    },
+    "main_switch2_build56": {
+      "url": "studio_std56.s2e",
+      "version": "SW2-std-56",
+      "description": "Studio Version 1 (build 56): RAM-only Custom Profile lighting (0xB2 0x5D 0x05) \u2014 previews Standby, Heating & Heated lights in RAM with zero flash writes and instant auto-revert on hardware +/- buttons or Vapor Profile tap. Keeps all build 55 thermal, telemetry & lighting features with 0 heater bytes changed and all five 650 F ceilings untouched. EMU-verified (REAL n=0); code-gated beta test.",
+      "checksum": "3e062af6b6852c735190fa9fdb0b284dcf635d046dfbf08d907075e9288e8f37",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio \u00b7 Version 1",
+      "level": 56,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40
     }
   }
 }
