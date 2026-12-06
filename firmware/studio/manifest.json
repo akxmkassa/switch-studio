@@ -469,19 +469,20 @@
     "main_switch2_build57": {
       "url": "studio_std57.s2e",
       "version": "SW2-std-57",
-      "description": "Studio Version 1 (build 57): every custom Heating look now fills up section by section from a 12% floor to full, both sides meeting at the top at Ready, and every custom Heated look drains back down to the 12% floor over the hold (extends and custom curves included) while your fade keeps running. Everything in build 56 is kept, including RAM-only Custom Profile lighting (0xB2 0x5D 0x05), whose Heating and Heated looks fill and drain the same way. Keeps build 55's thermal law with 0 heater, PID or safety bytes changed and all five 650 F ceilings untouched. EMU-verified (REAL n=0); code-gated beta test.",
+      "description": "Studio · Version 1.5 for Switch 2: predictive pre-ready heat-up with tighter temperature control and sensor-glitch protection, smoother curve tracking and pull-end recovery, per-profile custom Standby/Heating/Heated lights with progressive Heating fill-up and Heated drain-down, live Custom Profile lighting without extra flash wear, native off-phone Cooled Alert flashing, instant +/- profile switching, and Hot Drop. Keeps all safety limits unchanged; one tap restores Dr. Dabber firmware.",
       "checksum": "460e940c20414be139390e056e6a362e76fc6a3d6089b1cc37837d25b35d4bfb",
       "mandatory": false,
       "base": "SW2-261202",
       "size": 192844,
-      "display_name": "Studio · Version 1",
+      "display_name": "Studio · Version 1.5",
       "level": 57,
       "beta_only": true,
       "locked": true,
       "from_bases": [
         "SW2-260929"
       ],
-      "from_min_level": 40
+      "from_min_level": 40,
+      "public": true
     },
     "main_switchgo_build50": {
       "url": "studio_go_v50.s2e",
