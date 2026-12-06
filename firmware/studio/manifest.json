@@ -62,6 +62,8 @@
         "batt_guard",
         "tight_ready",
         "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
         "per_profile_looks",
         "look_stays_lit",
         "cooled_alert",
@@ -385,6 +387,31 @@
         "batt_guard",
         "tight_ready",
         "heat_b35"
+      ]
+    },
+    "main_switchgo_build44": {
+      "url": "studio_go_b44.s2e",
+      "version": "SWG-261203-studio44",
+      "target": "main",
+      "description": "Studio V2 for the newest Switch Go stock firmware (SWG-261203): same-size 62,524 B build bringing Fast Descent (-30 F/s), tighter 5 F ready band plus overshoot ready, Heated colour on device, 650 F quick-adjust clamp, integral clamp, and battery guard. Keeps SWG-261203's stock binary size so there is zero bootloader truncation risk. Tested in emulation (REAL n=0); code-gated pre-public test.",
+      "checksum": "97a10fe0ca76dda96f18ee7eea63ba5dabe0681b9313a809b877c7ef40c978b1",
+      "mandatory": false,
+      "base": "SWG-261203",
+      "size": 62524,
+      "display_name": "Studio V2 \u00b7 Go build 44",
+      "level": 44,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f"
       ]
     },
     "main_switch2_build53": {
