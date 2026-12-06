@@ -42,16 +42,16 @@
       "locked": true
     },
     "main_switchgo": {
-      "url": "studio_go_b36.s2e",
-      "version": "SWG-260929-studio36",
+      "url": "studio_go_v50.s2e",
+      "version": "SWG-260929-studio50",
       "target": "main",
-      "description": "Studio V2 Go build 36. Everything from Go build 35, plus Fast Descent: a custom curve can fall up to 30 F per second instead of the stock 3 F per second. Rises stay at most 10 F per second, and every point stays between 250 and 650 F and within 90 s. The insert only cools as fast as it loses heat, so a steep drawn fall is followed as closely as the insert allows. Tested in emulation; your first dabs on it are its first real runs. If anything behaves oddly, install Go build 35 or Go build 2 from this list. Your Go keeps reporting SWG-260929 after the install.",
-      "checksum": "c1a2b4aa55f1e9a673f574a335a5bbe745de17d62cc840bb7b49a1c02427af13",
+      "description": "Studio Version 1 (Switch Go): brings all Switch 2 Version 1 features to Switch Go — per-profile Standby/Heating/Heated/Cooling custom RGB looks that stay lit on profile select, cold boot onto Profile 1, native off-phone tunable Cooled Alert white flash, tighter 5 F ready band plus overshoot ready, and keeps Fast Descent and all Go build 36 features. Tested in emulation (39/39 gates); code-gated pre-public test.",
+      "checksum": "61ba8064abcb632c6a1f647a899069fe6e31c803451139fa1ea8415bf12210a2",
       "mandatory": false,
       "base": "SWG-260929",
-      "size": 59228,
-      "display_name": "Studio V2 · Go build 36",
-      "level": 36,
+      "size": 61280,
+      "display_name": "Studio · Version 1 (Switch Go)",
+      "level": 50,
       "beta_only": true,
       "locked": true,
       "features": [
@@ -61,7 +61,12 @@
         "ready_light",
         "batt_guard",
         "tight_ready",
-        "heat_b35"
+        "heat_b35",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready"
       ]
     },
     "main_switchgo_build35": {
@@ -358,6 +363,29 @@
         "SW2-260929"
       ],
       "from_min_level": 40
+    },
+    "main_switchgo_build36": {
+      "url": "studio_go_b36.s2e",
+      "version": "SWG-260929-studio36",
+      "target": "main",
+      "description": "Studio V2 Go build 36. Everything from Go build 35, plus Fast Descent: a custom curve can fall up to 30 F per second instead of the stock 3 F per second. Rises stay at most 10 F per second, and every point stays between 250 and 650 F and within 90 s. The insert only cools as fast as it loses heat, so a steep drawn fall is followed as closely as the insert allows. Tested in emulation; your first dabs on it are its first real runs. If anything behaves oddly, install Go build 35 or Go build 2 from this list. Your Go keeps reporting SWG-260929 after the install.",
+      "checksum": "c1a2b4aa55f1e9a673f574a335a5bbe745de17d62cc840bb7b49a1c02427af13",
+      "mandatory": false,
+      "base": "SWG-260929",
+      "size": 59228,
+      "display_name": "Studio V2 · Go build 36",
+      "level": 36,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35"
+      ]
     }
   }
 }
