@@ -386,6 +386,23 @@
         "tight_ready",
         "heat_b35"
       ]
+    },
+    "main_switch2_build53": {
+      "url": "studio_std53.s2e",
+      "version": "SW2-std-53",
+      "description": "Studio Version 1 (build 53): thermal control upgrade built on build 52 — tenths-degree predictive approach taper (-52% to -65% start overshoot with zero speed loss), feed-forward curve tracking with legacy Fast-Descent bounce fix (-51% to -60% tighter descents), pull-end back-off (-52% max pull rebound), and +42.5 F sensor glitch guard. Keeps all build 52, 51, 50, 47 and 44 features and all five 650 F ceilings untouched. EMU-verified (REAL n=0); code-gated beta test.",
+      "checksum": "78fa23c4f9c175944b278570fa47565c005bfd0b75292591704e7581b36cdc29",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio · Version 1",
+      "level": 53,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40
     }
   }
 }
