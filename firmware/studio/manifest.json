@@ -484,6 +484,23 @@
       "from_min_level": 40,
       "public": true
     },
+    "main_switch2_build58": {
+      "url": "studio_std58.s2e",
+      "version": "SW2-std-58",
+      "description": "4-Act Oasis lighting (accelerating heating heartbeat + darkening cool-down afterglow) on top of std-57 custom fill/drain, std-56 RAM claim, and std-55 thermal law.",
+      "checksum": "8cbe5c682e1b83f33f2bf14a36bd56b355009020b60ccb4309ce5d00fb64d994",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "size": 192844,
+      "display_name": "Studio · Version 1",
+      "level": 58,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40
+    },
     "main_switchgo_build50": {
       "url": "studio_go_v50.s2e",
       "version": "SWG-260929-studio50",
