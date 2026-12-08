@@ -1,6 +1,16 @@
 {
   "schema": "s2-allow-1",
   "iter": 1000000,
-  "salt": "98ae73cd0b1c42a638b26a0a643635bd",
-  "entries": []
+  "salt": "fdb6666fb2c66b0cfa11f2dd0bbd4927",
+  "entries": [
+    {
+      "id": "926a57079103553f",
+      "lock": "UzJFMUBCDwD9tmZvssZrDPoR8t0LvUkn855tkmd1nTRvDtaKFTf94PnV4KNGP3lkUIGuec4SjB6IJ8SIHwXUKVrwBOk6giE4Vxm4qWJS/Wu5aAA=",
+      "image": {
+        "url": "a_926a57079103553f.s2e",
+        "checksum": "de060bf20dcf7a595215b4c2357cd6147d231c7505f5dc081f7e0185300c2238",
+        "version": "SWG-261202-studio55"
+      }
+    }
+  ]
 }
