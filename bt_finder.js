@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var COMBUSTION = 0x09c7;
+  var PROBE_SVC = "00000100-caab-3792-3d44-97ae51c1407a"; // Combustion probe status service
+  var NUS_SVC = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";   // Nordic UART (Combustion probe)
   var CODE = "find";
   var devs = {}; // id -> {name, rssi[], last, combustion, product, serial}
   var target = null, scan = null, audioCtx = null, beepTimer = null, ui = null, renderTimer = null;
@@ -91,6 +93,7 @@
         '</div><div style="font-family:Anton,Inter,sans-serif;font-size:72px;line-height:1;color:' + f[1] + '">' + (a == null ? "--" : a) + '<span style="font-size:22px"> dBm</span></div>' +
         '<div style="font-size:20px;font-weight:700;color:' + f[1] + '">' + f[0] + '</div>' +
         '<div style="height:14px;background:#11131D;border-radius:7px;margin:10px 0;overflow:hidden"><div style="height:100%;width:' + (a == null ? 0 : Math.max(2, Math.min(100, (a + 100) * 1.8))) + '%;background:' + f[1] + '"></div></div>' +
+        (t.link ? '<div style="font-size:14px;margin-top:6px">Link: <b>' + esc(t.link) + '</b></div>' : '') +
         walkGuide(t) +
         '<div style="font-size:12px;opacity:.7">' + (age > 4 ? "No packet for " + age + " s — keep walking / it may be asleep in its charger or dead" : "last packet " + age + " s ago") + '</div>';
     } else {
@@ -108,24 +111,35 @@
     var bt = navigator.bluetooth;
     try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { console.warn("[bt_finder] audio " + (e && e.name)); }
     if (!bt) { ui.msg.textContent = "No Web Bluetooth here. On iPhone open Switch Studio in Bluefy."; return; }
-    // Route 1: full passive scan (all devices + RSSI), if this browser supports it.
-    if (bt.requestLEScan) {
+    var mode = startScan.mode || "probe";
+    // Full passive scan (all devices + RSSI) only when asked and supported.
+    if (mode === "scan") {
+      if (!bt.requestLEScan) { ui.msg.textContent = "This browser has no full scan. Use 'Find my thermometer' or 'Show ALL devices'."; return; }
       try {
         scan = await bt.requestLEScan({ acceptAllAdvertisements: true, keepRepeatedDevices: true });
         bt.addEventListener("advertisementreceived", onAdv);
-        ui.msg.textContent = "Scanning every Bluetooth device nearby. Walk around — the probe is highlighted orange. Higher number (closer to 0) = closer.";
-        return;
-      } catch (e) { console.warn("[bt_finder] requestLEScan " + (e && e.name)); ui.msg.textContent = "Full scan refused (" + (e && e.name) + "), using picker…"; }
+        ui.msg.textContent = "Scanning every Bluetooth device nearby. The probe is outlined orange. Closer to 0 = closer.";
+      } catch (e) { console.warn("[bt_finder] requestLEScan " + (e && e.name)); ui.msg.textContent = "Full scan refused: " + (e && e.name) + " " + (e && e.message || ""); }
+      return;
     }
-    // Route 2: pick one device, then watch its advertisements for RSSI.
+    // requestDevice is the FIRST await so the tap still counts as a user gesture (iOS/Bluefy).
     try {
-      var dev = null;
-      // Auto: a probe this browser was already allowed to see.
-      try { if (bt.getDevices) { var known = await bt.getDevices(); for (var k = 0; k < known.length; k++) { if (/combustion|probe|^CP/i.test(known[k].name || "")) { dev = known[k]; break; } } } } catch (e) { console.warn("[bt_finder] getDevices " + (e && e.name)); }
-      // Picker filtered to Combustion devices only (one tap), else every device.
-      if (!dev) { try { dev = await bt.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: COMBUSTION }] }], optionalManufacturerData: [COMBUSTION] }); } catch (e) { console.warn("[bt_finder] filtered picker " + (e && e.name)); if (e && e.name === "NotFoundError" && !/cancel/i.test(e.message || "")) dev = null; } }
-      if (!dev) dev = await bt.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [COMBUSTION] });
+      var dev;
+      if (mode === "probe") {
+        // Matches the probe by its own GATT services too, so a probe already connected to the
+        // phone (Combustion app) can be returned by iOS even if the manufacturer filter is unsupported.
+        var base = [{ services: [PROBE_SVC] }, { services: [NUS_SVC] }, { namePrefix: "CP" }, { namePrefix: "Combustion" }];
+        try {
+          dev = await bt.requestDevice({ filters: base.concat([{ manufacturerData: [{ companyIdentifier: COMBUSTION }] }]), optionalServices: [PROBE_SVC, NUS_SVC], optionalManufacturerData: [COMBUSTION] });
+        } catch (e) {
+          if (!e || e.name !== "TypeError") throw e; // browser rejects the manufacturer filter: retry without it
+          dev = await bt.requestDevice({ filters: base, optionalServices: [PROBE_SVC, NUS_SVC] });
+        }
+      } else {
+        dev = await bt.requestDevice({ acceptAllDevices: true, optionalServices: [PROBE_SVC, NUS_SVC], optionalManufacturerData: [COMBUSTION] });
+      }
       target = dev.id;
+      linkGatt(dev);
       devs[dev.id] = devs[dev.id] || { id: dev.id, name: dev.name || "(no name)", rssi: [], last: Date.now(), combustion: false };
       if (dev.watchAdvertisements) {
         dev.addEventListener("advertisementreceived", onAdv);
@@ -134,7 +148,22 @@
       } else {
         ui.msg.textContent = "This browser can't stream signal strength for a picked device. Use the picker list itself: re-open it in each room — the device shows up only when in range.";
       }
-    } catch (e) { console.warn("[bt_finder] requestDevice " + (e && e.name)); ui.msg.textContent = "Picker closed or failed: " + (e && e.name); }
+    } catch (e) { console.warn("[bt_finder] requestDevice " + (e && e.name)); ui.msg.textContent = "Picker closed or failed: " + (e && e.name) + " — " + (e && e.message || "") + ". Try 'Show ALL devices'."; }
+  }
+
+  // Also hold a GATT link: proves the probe is alive and reachable even if no advertisements arrive.
+  async function linkGatt(dev) {
+    var r = devs[dev.id];
+    try {
+      dev.addEventListener("gattserverdisconnected", function () { if (devs[dev.id]) devs[dev.id].link = "LOST — out of range or battery died"; });
+      var srv = await dev.gatt.connect();
+      if (r) r.link = "connected";
+      try {
+        var s = await srv.getPrimaryService(PROBE_SVC);
+        var ch = (await s.getCharacteristics())[0];
+        if (ch && ch.properties.notify) { ch.addEventListener("characteristicvaluechanged", function () { if (devs[dev.id]) { devs[dev.id].last = Date.now(); devs[dev.id].link = "connected · live data"; } }); await ch.startNotifications(); }
+      } catch (e) { console.warn("[bt_finder] probe svc " + (e && e.name)); }
+    } catch (e) { console.warn("[bt_finder] gatt " + (e && e.name)); if (r) r.link = "no GATT link (" + (e && e.name) + ")"; }
   }
 
   function stop() {
@@ -149,14 +178,19 @@
     var root = el("div", "position:fixed;inset:0;z-index:99999;background:#11131D;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px");
     root.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:Anton,Inter,sans-serif;font-size:26px;letter-spacing:.5px">BLUETOOTH FINDER</div><button id="btfClose" style="background:#2a2d3a;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:15px">Close</button></div>';
     var msg = el("div", "font-size:13px;opacity:.8;margin:8px 0", "Tap Start. Then walk room to room slowly; hold the phone flat and turn in place — signal jumps around, watch the trend over a few seconds.");
-    var go = el("button", "width:100%;padding:16px;margin:6px 0 12px;border:0;border-radius:12px;background:#e39a3b;color:#11131D;font-size:18px;font-weight:700", "Start scanning");
+    var go = el("button", "width:100%;padding:16px;margin:6px 0 12px;border:0;border-radius:12px;background:#e39a3b;color:#11131D;font-size:18px;font-weight:700", "Find my thermometer");
     var big = el("div", "background:#1A1D2A;border-radius:14px;padding:14px;margin-bottom:10px");
     var list = el("div");
     root.appendChild(msg); root.appendChild(go); root.appendChild(big); root.appendChild(list);
     document.body.appendChild(root);
     ui = { root: root, msg: msg, big: big, list: list };
     root.querySelector("#btfClose").onclick = stop;
-    go.onclick = function () { go.textContent = "Scanning…"; startScan(); };
+    go.onclick = function () { startScan.mode = "probe"; go.textContent = "Find my thermometer"; startScan(); };
+    var all = el("button", "width:49%;padding:12px;margin:0 2% 12px 0;border:0;border-radius:12px;background:#2a2d3a;color:#fff;font-size:15px", "Show ALL devices");
+    var full = el("button", "width:49%;padding:12px;margin:0 0 12px;border:0;border-radius:12px;background:#2a2d3a;color:#fff;font-size:15px", "Scan everything");
+    all.onclick = function () { startScan.mode = "all"; startScan(); };
+    full.onclick = function () { startScan.mode = "scan"; startScan(); };
+    root.insertBefore(all, big); root.insertBefore(full, big);
     list.addEventListener("click", function (e) { var row = e.target.closest && e.target.closest("[data-id]"); if (row) { target = row.getAttribute("data-id"); render(); } });
     renderTimer = setInterval(render, 400); render(); beepLoop();
   }
