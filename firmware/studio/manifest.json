@@ -599,6 +599,37 @@
         "ready_5f",
         "v55_thermal"
       ]
+    },
+    "main_switchgo_build57": {
+      "url": "studio_go202_v57looks.s2e",
+      "version": "SWG-261202-studio57",
+      "target": "main",
+      "description": "Studio Version 1.3 Lights for SWG-261202: everything in the SWG-261202 Version 1.3 build (v55 thermal control, Hill ascent fix, Fast Descent -30 F/s, 5 F ready + overshoot ready, 650 F clamp, battery guard) plus the Switch Go light engine: per-profile Standby / Heating / Heated / Cooling RGB looks that stay lit on profile select, the profile's Heated look held through the hold, the profile's Standby look again after a session ends (no fallback to the global colour), native Cooled Alert, and cold boot onto Profile 1. 64,672 B, 2,148 B longer than stock; if the install does not take, install Version 1.3 (Go build 56) from this list. EMU-verified (REAL n=0); code-gated test build.",
+      "checksum": "5c174118872be110ecd89f6492a78fa940b09041db0561be78af453062710088",
+      "mandatory": false,
+      "base": "SWG-261202",
+      "size": 64672,
+      "display_name": "Studio · Version 1.3 Lights (Switch Go)",
+      "level": 57,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready",
+        "v55_thermal"
+      ]
     }
   }
 }
