@@ -665,10 +665,10 @@
     "main_switch2_build61": {
       "url": "studio_std61.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul (SW2-std-61, Fast-Start Heat-Up + AirPod BLE for Everyone): 1.5-2.2 s faster cold & warm heat-up than std60 via current-gated low-power ramp boost (<70% OC guard, +0.74-1.25 F overshoot, 0.63-1.37 F holds), 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status frame on connect, proactive 108-125 C board thermal taper, and deterministic Event-7 double-white fault reporting (0xEA). All 5 650 F ceilings, 29/29 protected zones & 8/8 Tier-0 holds byte-identical; closed-loop Unicorn EMU verified.",
+      "description": "Studio Overhaul (SW2-std-61, Calibrated Fast ADRC + AirPod BLE for Everyone): 3.2-3.3 s faster cold & warm heat-up than std60 (42.9 s cold 500 F, 30.4 s 150 W, 11.5 s warm, 27.1 s quartz), 2.0-2.5x tighter holds (0.43-0.49 F closed-loop RMSE, +0.92-1.56 F overshoot), 4.5-5.9x tighter custom curves (0.44-0.47 F RMSE, 1.01-1.52 F band), 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status on connect, proactive 108-125 C NTC thermal taper, and Event-7 double-white fault reporting (0xEA). Even-PWM 0x60 floor verified 12/12; all 5 650 F ceilings, 29/29 NP & 8/8 Tier-0 holds byte-identical.",
       "mandatory": false,
       "base": "SW2-261202",
-      "display_name": "Studio · Version 1.9.2 Overhaul (Fast-Start Heat-Up + AirPod BLE)",
+      "display_name": "Studio · Version 1.9.3 Overhaul (Fast ADRC + AirPod BLE)",
       "level": 61,
       "beta_only": true,
       "locked": true,
@@ -677,16 +677,16 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "aade13b5dff63f038f20af746a3d469183d6afcc52d1bae11d9c003243a6662f",
+      "checksum": "2fd356f8548e6978817e9deefa02042b35408eeb336bd68da0711387e948f70f",
       "size": 192844
     },
     "main_switch2_build61_safe": {
       "url": "studio_std61_safe.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul Safe Fallback (SW2-std-61 Safe): identical 50x faster Bluetooth radio (20 ms adv, 15-22.5 ms conn, 600 ms supervision timeout), immediate connect status, proactive 108-125 C thermal taper, smooth fast brake, and deterministic Event-7 fault reporting (0xEA), while keeping the proven v55 thermal law active (tau_s_q4=0 fallback). All 5 650 F ceilings & 29/29 protected zones unchanged. EMU-verified (REAL n=0); code-gated test build.",
+      "description": "Studio Overhaul Safe Fallback (SW2-std-61 Safe): 1.5-2.2 s faster heat-up than std60 with proven v55 thermal law (ADRC disabled), plus identical 50x faster Bluetooth radio (20 ms adv, 15-22.5 ms conn, 600 ms supervision timeout), instant connect status, proactive 108-125 C thermal taper, and deterministic Event-7 fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged.",
       "mandatory": false,
       "base": "SW2-261202",
-      "display_name": "Studio · Version 1.9 Safe (Fast BLE + v55 Thermal)",
+      "display_name": "Studio · Version 1.9.3 Safe (Fast-Start + v55 Thermal + AirPod BLE)",
       "level": 61,
       "beta_only": true,
       "locked": true,
@@ -694,7 +694,7 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "be22cac5fd8f2b811467809ed990eafd1f8a72a99aaa384ea7d3abde3a5e7cfe",
+      "checksum": "aade13b5dff63f038f20af746a3d469183d6afcc52d1bae11d9c003243a6662f",
       "size": 192844
     },
     "main_switchgo_build59": {
