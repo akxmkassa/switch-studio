@@ -727,6 +727,24 @@
       ],
       "checksum": "366612d6d37cd732e42b217390fcc9c619c1a05756127791125d79886718fb2a",
       "size": 65716
+    },
+    "main_switch2_build62": {
+      "url": "studio_std62.s2e",
+      "version": "SW2-std-62",
+      "description": "Studio Overhaul (SW2-std-62, Calibrated Fast ADRC + AirPod BLE for Everyone): 3.2-3.3 s faster cold & warm heat-up than std60 (42.9 s cold 500 F, 30.4 s 150 W, 11.5 s warm, 27.1 s quartz), 2.0-2.5x tighter holds (0.43-0.49 F closed-loop RMSE, +0.92-1.56 F overshoot), 4.5-5.9x tighter custom curves (0.44-0.47 F RMSE, 1.01-1.52 F band), 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status on connect, proactive 108-125 C NTC thermal taper, and Event-7 double-white fault reporting (0xEA). Even-PWM 0x60 floor verified 12/12; all 5 650 F ceilings, 29/29 NP & 8/8 Tier-0 holds byte-identical.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.10 Overhaul (Fast ADRC + AirPod BLE)",
+      "level": 62,
+      "beta_only": true,
+      "locked": true,
+      "public": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "cba0f3d9e109a8ef10b58b9835c718c563b87dd9c56f7b606d86b412033da536",
+      "size": 192844
     }
   }
 }
