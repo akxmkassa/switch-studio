@@ -665,10 +665,10 @@
     "main_switch2_build61": {
       "url": "studio_std61.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul (SW2-std-61, ADRC Active + AirPod BLE): 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0) & 600 ms supervision timeout (10x faster RF drop recovery), immediate status frame on connect, 708-byte ADRC-Thermal hold & look-ahead curve controller (0.23 F model holds, 0.75 F followable curves), proactive 108-125 C board thermal taper to prevent surprise double-white cutoffs, 265-point smooth fast brake, and deterministic Event-7 fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; std61-safe and std59/58 stay in this list as 1-tap fallbacks. EMU-verified (REAL n=0); code-gated test build.",
+      "description": "Studio Overhaul Hotfix (SW2-std-61, Fast Heat-Up + AirPod BLE): fixed 3S battery voltage sag bug that slowed heat-up and caused 60 s timeouts; now matches full-speed std60 heat-up (32.5-46.1 s cold, 14.8 s warm, 0.60-1.21 F holds) with 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status frame on connect, proactive 108-125 C board thermal taper, and deterministic Event-7 double-white fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; closed-loop Unicorn EMU verified.",
       "mandatory": false,
       "base": "SW2-261202",
-      "display_name": "Studio · Version 1.9 Overhaul (ADRC + Fast BLE)",
+      "display_name": "Studio · Version 1.9.1 Overhaul (Fast Heat-Up + AirPod BLE)",
       "level": 61,
       "beta_only": true,
       "locked": true,
@@ -676,7 +676,7 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "fa6225471fcdd015020e095e6e2cd9ed5c9247a19097ab61837654378fcf1279",
+      "checksum": "be22cac5fd8f2b811467809ed990eafd1f8a72a99aaa384ea7d3abde3a5e7cfe",
       "size": 192844
     },
     "main_switch2_build61_safe": {
@@ -693,7 +693,7 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "24793eb8ab543667a140df28d9dea9966cb56b1a367049900b56d825020e1137",
+      "checksum": "be22cac5fd8f2b811467809ed990eafd1f8a72a99aaa384ea7d3abde3a5e7cfe",
       "size": 192844
     },
     "main_switchgo_build59": {
