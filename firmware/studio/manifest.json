@@ -794,6 +794,24 @@
       ],
       "checksum": "3a38bf65f2b2554cae1bbc7387af15169595f1291569b241012e0578974c3404",
       "size": 67324
+    },
+    "main_switch2_build64": {
+      "url": "studio_std64.s2e",
+      "version": "SW2-std-64",
+      "description": "Studio Ultimate Zero-OC (SW2-std-64, Stock-Safe Inrush + Stage-2 Insert-Soak + ADRC v4 + AirPod BLE for Everyone): removes every downward PWM jump (100% stock -2/pass hardware inrush ramp so over-current NEVER trips), keeps full Stage-2 Sapphire insert-soak (-1.00 F at buzz, 0.44 F hold RMSE, +0.96 F overshoot), 0.48-0.53 F custom curves (4-6x tighter than std60), warm/hot-start conservative insert init, 0xEB BLE self-calibration RX, 0xEC live insert telemetry, 108-125 C proactive NTC taper, 70 C cooldown ETA, and 50x faster BLE radio (20 ms adv, 15-22.5 ms PPCP, 600 ms supervision timeout). Static 100% (5/5 ceilings, 29/29 NP, 8/8 holds, 6/6 mutants) + closed-loop Unicorn verified (minP=0x60).",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.12 Ultimate (Zero-OC + Stage-2 Soak + ADRC v4 + AirPod BLE)",
+      "level": 64,
+      "beta_only": true,
+      "locked": true,
+      "public": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "b7ece6caea807501f75fc3e3353f00de38492fbfc5f07008d162aa0957b250a5",
+      "size": 192844
     }
   }
 }
