@@ -745,6 +745,55 @@
       "from_min_level": 40,
       "checksum": "cba0f3d9e109a8ef10b58b9835c718c563b87dd9c56f7b606d86b412033da536",
       "size": 192844
+    },
+    "main_switch2_build63": {
+      "url": "studio_std63.s2e",
+      "version": "SW2-std-63",
+      "description": "Studio Ultimate (SW2-std-63, Stage-2 Insert-Soak + Multi-Pull ADRC v4 + AirPod BLE for Everyone): true Sapphire insert-soak at buzz (-1.68 F vs std60 -13.15 F in 47.2 s cold 500 F), 0.34 F hold RMSE (33.5x tighter than stock), 0.42-0.44 F custom curves (4.7-6.3x tighter than std60), multi-pull re-arming 0x62 boost with near-zero post-pull rebound (0.67-1.07 F across 3 consecutive 121 W pulls), warm/hot-start conservative insert init (0/12 early buzzes), live 0xEC insert telemetry, 0xEB BLE rig calibration RX, real 70 C cooldown ETA, proactive 108-125 C NTC thermal taper, Event-7 0xEA fault reporting, and 50x faster BLE radio (20 ms adv, 15-22.5 ms PPCP, 600 ms supervision timeout). Verified 15/15 closed-loop Unicorn (minP=0x60, 0 aborts), 83/83 micro, 5/5 ceilings & 29/29 NP byte-identical.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.11 Ultimate (Stage-2 Soak + ADRC v4 + AirPod BLE)",
+      "level": 63,
+      "beta_only": true,
+      "locked": true,
+      "public": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "b2f761f280943c0f047ff11ee6ac94ce54bf946e955c30518f823c9e39c472c6",
+      "size": 192844
+    },
+    "main_switchgo_build60": {
+      "url": "studio_go202_go60.s2e",
+      "version": "SWG-261202-studio60",
+      "target": "main",
+      "description": "Studio Ultimate (SWG-261202-studio60): calibrated ARMv6-M ADRC v2 (96.8% of holds <=1.0 F, 0.15 F model RMSE, 1.39 F max overshoot), tightened SW2-grade ready rule (-2.9..+5.0 F + velocity dwell + gated 1176-tick force), lifted 5-segment curve cap to 9 segments / 10 points with 50 ms sub-second interpolation & slope FF (0.76 F closed-loop curve RMSE), 0xEB BLE CAL RX + 0xED 10-pt curve write, instant connect status trigger, battery-sag cap, fast brake, and 0xC8 fault diagnostics. All 7 650 F ceilings & 36/36 NP byte-identical; 78/78 Unicorn bit-exact + 600/600 integrated ticks PASS.",
+      "mandatory": false,
+      "base": "SWG-261202",
+      "display_name": "Studio · Version 1.5 Ultimate (Switch Go)",
+      "level": 60,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready",
+        "v55_thermal"
+      ],
+      "checksum": "3a38bf65f2b2554cae1bbc7387af15169595f1291569b241012e0578974c3404",
+      "size": 67324
     }
   }
 }
