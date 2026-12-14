@@ -665,7 +665,7 @@
     "main_switch2_build61": {
       "url": "studio_std61.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul (SW2-std-61, ADRC Active + AirPod BLE): 33x faster Bluetooth advertising (30 ms vs 1000 ms) & 15-30 ms connection interval, immediate status frame on connect, 708-byte ADRC-Thermal hold & look-ahead curve controller (0.23 F model holds, 0.75 F followable curves), proactive 108-125 C board thermal taper to prevent surprise double-white cutoffs, 265-point smooth fast brake, and deterministic Event-7 fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; std61-safe and std59/58 stay in this list as 1-tap fallbacks. EMU-verified (REAL n=0); code-gated test build.",
+      "description": "Studio Overhaul (SW2-std-61, ADRC Active + AirPod BLE): 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0) & 600 ms supervision timeout (10x faster RF drop recovery), immediate status frame on connect, 708-byte ADRC-Thermal hold & look-ahead curve controller (0.23 F model holds, 0.75 F followable curves), proactive 108-125 C board thermal taper to prevent surprise double-white cutoffs, 265-point smooth fast brake, and deterministic Event-7 fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; std61-safe and std59/58 stay in this list as 1-tap fallbacks. EMU-verified (REAL n=0); code-gated test build.",
       "mandatory": false,
       "base": "SW2-261202",
       "display_name": "Studio · Version 1.9 Overhaul (ADRC + Fast BLE)",
@@ -676,13 +676,13 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "d1ff84370673e98ba86a1c8d7779b9b41f46b575060befd308af415fab7d02ff",
+      "checksum": "fa6225471fcdd015020e095e6e2cd9ed5c9247a19097ab61837654378fcf1279",
       "size": 192844
     },
     "main_switch2_build61_safe": {
       "url": "studio_std61_safe.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul Safe Fallback (SW2-std-61 Safe): identical 33x faster Bluetooth radio (30 ms adv, 15-30 ms conn), immediate connect status, proactive 108-125 C thermal taper, smooth fast brake, and deterministic Event-7 fault reporting (0xEA), while keeping the proven v55 thermal law active (tau_s_q4=0 fallback). All 5 650 F ceilings & 29/29 protected zones unchanged. EMU-verified (REAL n=0); code-gated test build.",
+      "description": "Studio Overhaul Safe Fallback (SW2-std-61 Safe): identical 50x faster Bluetooth radio (20 ms adv, 15-22.5 ms conn, 600 ms supervision timeout), immediate connect status, proactive 108-125 C thermal taper, smooth fast brake, and deterministic Event-7 fault reporting (0xEA), while keeping the proven v55 thermal law active (tau_s_q4=0 fallback). All 5 650 F ceilings & 29/29 protected zones unchanged. EMU-verified (REAL n=0); code-gated test build.",
       "mandatory": false,
       "base": "SW2-261202",
       "display_name": "Studio · Version 1.9 Safe (Fast BLE + v55 Thermal)",
@@ -693,7 +693,7 @@
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "6e48ba44a62d5d15f719ecb609c776124266cac4814782148145f8681224209d",
+      "checksum": "24793eb8ab543667a140df28d9dea9966cb56b1a367049900b56d825020e1137",
       "size": 192844
     },
     "main_switchgo_build59": {
