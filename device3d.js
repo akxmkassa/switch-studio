@@ -72,6 +72,7 @@
           }
           float f = abs(dot(normalize(vN), normalize(vV)));
           vec3 lit = c * (level * modLv);
+          // the strip runs base, side, arch, side, base: h is 0 at both bases and 1 at the middle of the arch, so the two sides mirror
           if (fill < 1.5) { lit *= mix(${Qt.toFixed(4)}, 1.0, clamp(fill * segs - floor(h * segs), 0.0, 1.0)); }
           ${l?"lit *= mix(0.7, 1.0, smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.7, vUv.y));":""}
           gl_FragColor = vec4(lit * mix(${s}, 1.0, f), 1.0);
@@ -99,6 +100,7 @@ uniform float s2TiltC, s2TiltS;`).replace("#include <envmap_physical_pars_fragme
   background:radial-gradient(90% 58% at 50% 44%,color-mix(in srgb,var(--led) 18%,#0a0b10),#050608 72%)}
 #d3Intro.on{opacity:1}
 #d3Intro .d3iStage{position:relative;flex:1 1 auto;min-height:0;margin:calc(40px + env(safe-area-inset-top)) 0 calc(104px + env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+/* d3-inter: the official app draws its titles in Inter 400 at 26 px, white (its headerText style) */
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/Inter-Regular.woff2) format("woff2")}
 #d3Intro .d3iText{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;color:#fff}
 #d3Intro .d3iText b{display:block;font:400 26px/1.25 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;color:#fff}

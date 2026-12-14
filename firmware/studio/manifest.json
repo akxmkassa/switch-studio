@@ -630,6 +630,102 @@
         "os_r5_ready",
         "v55_thermal"
       ]
+    },
+    "main_switchgo_build58": {
+      "url": "studio_go202_v58hd.s2e",
+      "version": "SWG-261202-studio58",
+      "target": "main",
+      "description": "Studio Version 1.3 Lights + Hot Drop for SWG-261202: everything in Version 1.3 Lights (Go build 57), plus Hot Drop on six fast clicks (three spaced buzzes when it turns on, one buzz when it turns off) and a fix so a custom curve no longer starts walking before the Go is hot. Safety limits and the 650 F cap unchanged. 65,304 B; if the install does not take, install Version 1.3 Lights (Go build 57) from this list. EMU-verified (REAL n=0); code-gated test build.",
+      "checksum": "0905daa66a85155cc69824f6a489d0a8e61ecfa3b8eb276ea2beabc83feb5d63",
+      "mandatory": false,
+      "base": "SWG-261202",
+      "size": 65304,
+      "display_name": "Studio · Version 1.3 Hot Drop (Switch Go)",
+      "level": 58,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready",
+        "v55_thermal"
+      ]
+    },
+    "main_switch2_build61": {
+      "url": "studio_std61.s2e",
+      "version": "SW2-std-61",
+      "description": "Studio Overhaul (SW2-std-61, ADRC Active + AirPod BLE): 33x faster Bluetooth advertising (30 ms vs 1000 ms) & 15-30 ms connection interval, immediate status frame on connect, 708-byte ADRC-Thermal hold & look-ahead curve controller (0.23 F model holds, 0.75 F followable curves), proactive 108-125 C board thermal taper to prevent surprise double-white cutoffs, 265-point smooth fast brake, and deterministic Event-7 fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; std61-safe and std59/58 stay in this list as 1-tap fallbacks. EMU-verified (REAL n=0); code-gated test build.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.9 Overhaul (ADRC + Fast BLE)",
+      "level": 61,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "d1ff84370673e98ba86a1c8d7779b9b41f46b575060befd308af415fab7d02ff",
+      "size": 192844
+    },
+    "main_switch2_build61_safe": {
+      "url": "studio_std61_safe.s2e",
+      "version": "SW2-std-61",
+      "description": "Studio Overhaul Safe Fallback (SW2-std-61 Safe): identical 33x faster Bluetooth radio (30 ms adv, 15-30 ms conn), immediate connect status, proactive 108-125 C thermal taper, smooth fast brake, and deterministic Event-7 fault reporting (0xEA), while keeping the proven v55 thermal law active (tau_s_q4=0 fallback). All 5 650 F ceilings & 29/29 protected zones unchanged. EMU-verified (REAL n=0); code-gated test build.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.9 Safe (Fast BLE + v55 Thermal)",
+      "level": 61,
+      "beta_only": true,
+      "locked": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "6e48ba44a62d5d15f719ecb609c776124266cac4814782148145f8681224209d",
+      "size": 192844
+    },
+    "main_switchgo_build59": {
+      "url": "studio_go202_go59.s2e",
+      "version": "SWG-261202-studio59",
+      "target": "main",
+      "description": "Studio Overhaul (SWG-261202-studio59): everything in Go build 58 (per-profile RGB looks, 6-click Hot Drop with buzz cues, early-ready curve fix) plus instant status frame trigger on connect, battery-sag protection cap, fast power-down brake, and deterministic fault diagnostics over 0xC8 bytes 14..18 (battery, sensor, over-current, no-load). All 7 650 F ceilings & 36/36 protected zones unchanged; build 58 and 57 stay as fallbacks. EMU-verified (REAL n=0); code-gated test build.",
+      "mandatory": false,
+      "base": "SWG-261202",
+      "display_name": "Studio · Version 1.4 Overhaul (Switch Go)",
+      "level": 59,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready",
+        "v55_thermal"
+      ],
+      "checksum": "366612d6d37cd732e42b217390fcc9c619c1a05756127791125d79886718fb2a",
+      "size": 65716
     }
   }
 }

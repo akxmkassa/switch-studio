@@ -6,25 +6,36 @@ vIP = (uToIns * modelMatrix * vec4(position, 1.0)).xyz; vRim = aRim; vFloor = aF
           float insH(float x){ return fract(sin(x * 127.1 + 11.7) * 43758.5453); }`).replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
           float insWt = (1.0 - smoothstep(uTop - uBand * 0.5, uTop + uBand * 0.5, vIP.y)) * smoothstep(uBot - uBand * 0.5, uBot + uBand * 0.5, vIP.y);
           if (insWt < 0.004) discard;`).replace("#include <color_fragment>",`#include <color_fragment>
+          // turned rings, ~0.08 mm; faded out where a pixel spans several (no moire at a distance)
           float insRing = (insH(floor(vIP.y * 12.0)) - 0.5) * clamp(1.6 - fwidth(vIP.y * 12.0) * 1.2, 0.0, 1.0);
           diffuseColor.rgb *= 1.0 + uTurn * insRing * 0.06;`).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
           roughnessFactor = clamp(roughnessFactor + uTurn * insRing * 0.08, 0.01, 1.0);`).replace("#include <opaque_fragment>",`float insFlat = abs(vNy); float insNV = abs(dot(normalize(vViewPosition), normal)); float insF = pow(1.0 - insNV, uPw) * (1.0 - 0.8 * insFlat);
           float insS = uStri * (insH(floor(vIP.y * 3.0) + 3.0) - 0.5) * clamp(1.6 - fwidth(vIP.y * 3.0) * 1.2, 0.0, 1.0);   // milling striations, ~0.33 mm bands
           vec2 insQ = mat2(0.7071, -0.7071, 0.7071, 0.7071) * vIP.xz / 2.0; vec2 insG = abs(fract(insQ) - 0.5);
           float insP = 1.0 - smoothstep(0.34, 0.41, max(insG.x, insG.y));          // frosted squares, clear grooves between
+          // the Sapphire Plus floor: frosted all over, cut with clear circle lines (circles through each 2.6 mm cell's centre),
+          // anti-aliased, and fading to plain frost where a cell spans only a few pixels (no shimmer as it turns)
           vec2 insC = vIP.xz / 3.3, insCf = fract(insC); float insCw = max(fwidth(insC.x), fwidth(insC.y));
           float insD = min(min(abs(length(insCf) - 0.7071), abs(length(insCf - vec2(1.0, 0.0)) - 0.7071)), min(abs(length(insCf - vec2(0.0, 1.0)) - 0.7071), abs(length(insCf - 1.0) - 0.7071)));
           float insLn = (1.0 - smoothstep(0.11, 0.11 + 1.5 * insCw, insD)) * clamp(1.75 - insCw * 3.0, 0.0, 1.0);
           insP = mix(insP, 1.0 - 0.9 * insLn, uFrS);
           float insFr = uFrost * vFloor * insP;
+          // the cut faces (rim and foot): flat white before; as glass now, darker face-on, brighter grazing and where the key
+          // light's direction (upper left of the view) meets them; the foot, seen through the floor, much dimmer
           float insRimK = vRim * mix(uFoot, 1.0, step(2.6, vIP.y));
           float insKey = pow(clamp(dot(normal, normalize(vec3(-0.45, 0.75, 0.5))), 0.0, 1.0), 6.0);
           float insRimL = mix(0.45, 0.10 + 0.42 * pow(1.0 - insNV, 1.5) + 0.38 * insKey, uRimS), insRimA = mix(0.8, 0.30 + 0.45 * pow(1.0 - insNV, 1.5), uRimS);
+          // a studio reflection down the wall: two narrow lines (a tall light to the upper left of the view, a smaller one to the
+          // right), fixed to the view like a real reflection; the far wall's inside carries them dimmer. Narrow on purpose: clear
+          // crystal on a dark ground is mostly see-through (film bar A: the lifted insert's box median stays dark)
           float insB = uStud * (1.0 - insFlat) * (gl_FrontFacing ? 1.0 : 0.35) * (exp(-pow((normal.x + 0.5) / 0.05, 2.0)) + 0.6 * exp(-pow((normal.x - 0.68) / 0.035, 2.0)));
           vec3 insGl = outgoingLight * uGain * (1.0 - 0.92 * insFlat) * (1.0 - uAbs * insF) + uEdge * (uHaze * insF + uRimW * insRimK * insRimL + insFr * mix(0.22, 0.16, uFrS) + insS * 0.08 + insB * 0.5 + uBody * (1.0 - insFlat));   // edge-on the wall bends the room away: dark lines
           float insA = clamp(mix(uLo, uHi, insF) + uRimW * insRimK * insRimA + insFr * mix(0.3, 0.26, uFrS) + insS * 0.06 + insB * 0.3 + uBody * 0.5 * (1.0 - insFlat), 0.0, 1.0);
           outgoingLight = mix(outgoingLight, insGl, uGlass);
           diffuseColor.a = mix(1.0, insA, uGlass);
+          // the chamber shades what is inside it: below the plate (uPlate, mm up the insert) the room reaches the part only
+          // through the opening, so only the lip keeps the room: light falls to 6% by 3.5 mm down (every material: the seated
+          // insert in an open chamber otherwise mirrors the full room and reads as a milky disc); above the plate, as before
           float insOcc = smoothstep(uPlate - 3.5, uPlate + 0.5, vIP.y);
           outgoingLight *= mix(0.06, 1.0, insOcc * insOcc);
           outgoingLight *= insWt; diffuseColor.a *= insWt;                           // this layer's share at the front (premultiplied)
