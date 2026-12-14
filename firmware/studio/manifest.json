@@ -665,18 +665,19 @@
     "main_switch2_build61": {
       "url": "studio_std61.s2e",
       "version": "SW2-std-61",
-      "description": "Studio Overhaul Hotfix (SW2-std-61, Fast Heat-Up + AirPod BLE): fixed 3S battery voltage sag bug that slowed heat-up and caused 60 s timeouts; now matches full-speed std60 heat-up (32.5-46.1 s cold, 14.8 s warm, 0.60-1.21 F holds) with 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status frame on connect, proactive 108-125 C board thermal taper, and deterministic Event-7 double-white fault reporting (0xEA). All 5 650 F ceilings & 29/29 protected zones unchanged; closed-loop Unicorn EMU verified.",
+      "description": "Studio Overhaul (SW2-std-61, Fast-Start Heat-Up + AirPod BLE for Everyone): 1.5-2.2 s faster cold & warm heat-up than std60 via current-gated low-power ramp boost (<70% OC guard, +0.74-1.25 F overshoot, 0.63-1.37 F holds), 50x faster Bluetooth advertising (20 ms vs 1000 ms), 15-22.5 ms connection interval (lat=0), 600 ms supervision timeout (10x faster RF drop recovery), instant status frame on connect, proactive 108-125 C board thermal taper, and deterministic Event-7 double-white fault reporting (0xEA). All 5 650 F ceilings, 29/29 protected zones & 8/8 Tier-0 holds byte-identical; closed-loop Unicorn EMU verified.",
       "mandatory": false,
       "base": "SW2-261202",
-      "display_name": "Studio · Version 1.9.1 Overhaul (Fast Heat-Up + AirPod BLE)",
+      "display_name": "Studio · Version 1.9.2 Overhaul (Fast-Start Heat-Up + AirPod BLE)",
       "level": 61,
       "beta_only": true,
       "locked": true,
+      "public": true,
       "from_bases": [
         "SW2-260929"
       ],
       "from_min_level": 40,
-      "checksum": "be22cac5fd8f2b811467809ed990eafd1f8a72a99aaa384ea7d3abde3a5e7cfe",
+      "checksum": "aade13b5dff63f038f20af746a3d469183d6afcc52d1bae11d9c003243a6662f",
       "size": 192844
     },
     "main_switch2_build61_safe": {
