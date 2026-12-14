@@ -36,7 +36,6 @@
 #coaSheet textarea,#coaSheet input,#coaSheet select{width:100%;background:rgba(0,0,0,.25);color:inherit;border:1px solid var(--c-line2);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
 #coaSheet textarea{min-height:112px;resize:vertical;font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:14px}
 #coaSheet label.f{display:block;font-size:13px;color:var(--c-dim);margin:12px 0 6px}
-/* capture */
 #coaSheet .drop{border:1.5px dashed var(--c-line2);border-radius:18px;padding:22px 16px 16px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(0,225,237,.08),transparent 60%)}
 #coaSheet .drop .ic{width:52px;height:52px;border-radius:16px;margin:0 auto 10px;display:grid;place-items:center;background:rgba(0,225,237,.12);color:var(--c-acc)}
 #coaSheet .drop .ic svg{width:26px;height:26px}
@@ -55,7 +54,6 @@
 #coaSheet .recent b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #coaSheet .recent small{display:block;font-size:12px;color:var(--c-dim)}
 #coaSheet .recent .chev{flex:none;color:var(--c-dim)}
-/* scanning */
 #coaSheet .thumbs{display:flex;gap:8px;margin:12px 0 0;overflow-x:auto}
 #coaSheet .thumbs:empty{display:none}
 #coaSheet .thumbs i{position:relative;flex:none;width:64px;height:84px;border-radius:10px;background:#000 center/cover no-repeat;overflow:hidden;box-shadow:inset 0 0 0 1px var(--c-line2)}
@@ -66,7 +64,6 @@
 #coaSheet .msg.good{color:var(--c-ok)}#coaSheet .msg.bad{color:var(--c-bad)}
 #coaSheet.busy .msg::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--c-acc);animation:coaSpin .8s linear infinite}
 @keyframes coaSpin{to{transform:rotate(360deg)}}
-/* results */
 #coaSheet .prod{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:6px}
 #coaSheet .prod b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.01em}
 #coaSheet .prod .sub{margin-top:4px;overflow-wrap:anywhere}

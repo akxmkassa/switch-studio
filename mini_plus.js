@@ -24,9 +24,6 @@
 #miniIn .mpDabs b{display:block;font-size:20px;font-weight:300;line-height:1;color:var(--text,#F2F4F8);font-variant-numeric:tabular-nums;white-space:nowrap}
 #miniIn .mpDabs b em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--dim);margin-left:3px}
 #miniIn .mpDabs small{display:block;margin-top:2px;font-size:11px;line-height:1.3;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* a short screen (under 740 px tall, e.g. 360 x 640): the full strip would push the panel past a quarter of the screen
-   (measured 183 px of content against 160 at 360 x 640). The strip goes to one row: the name, and "N dabs today · N total";
-   the dim detail line is left out. The temperature and the button keep their size. */
 @media (max-height:740px){
 #miniIn .mpInfo{padding-top:4px}
 #miniIn .mpRig{width:62px;height:88px}

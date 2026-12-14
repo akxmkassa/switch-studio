@@ -812,6 +812,24 @@
       "from_min_level": 40,
       "checksum": "b7ece6caea807501f75fc3e3353f00de38492fbfc5f07008d162aa0957b250a5",
       "size": 192844
+    },
+    "main_switch2_build65": {
+      "url": "studio_std65.s2e",
+      "version": "SW2-std-65",
+      "description": "Studio Ultimate Zero-Drop (SW2-std-65, 4s Zero-Drop BLE + Zero-RTT Status + Zero-OC + Stage-2 Soak + ADRC v4): keeps 100% of std64's stock-safe Zero-OC inrush & thermal core (0.44 F hold RMSE, -1.00 F Sapphire soak, minP=0x60, 0 OC trips), upgrades BLE radio to Apple-compliant 4,000 ms supervision timeout + 15-30 ms CI (lat=0) + 20 ms fast advertising to eliminate RF-fade disconnects, adds Zero-RTT CCCD status push (live temp/battery 5 ms after notifications enable vs 4.35 s wait), and saves 700 ms on connect curve sync. Verified 100% static (5/5 ceilings, 29/29 NP byte-identical, 8/8 holds, 13/13 mutants), 563/563 Unicorn micro-tests, and 13/13 closed-loop sessions trace-identical to std64.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.13 Ultimate (Zero-Drop 4s BLE + Zero-RTT + Zero-OC)",
+      "level": 65,
+      "beta_only": true,
+      "locked": true,
+      "public": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "f95dc70be8fe57440c20f3d613260d5bbf2b614ea4667f2ea2b874547ede826a",
+      "size": 192844
     }
   }
 }
