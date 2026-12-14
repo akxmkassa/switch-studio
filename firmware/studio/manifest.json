@@ -830,55 +830,6 @@
       "from_min_level": 40,
       "checksum": "f95dc70be8fe57440c20f3d613260d5bbf2b614ea4667f2ea2b874547ede826a",
       "size": 192844
-    },
-    "main_switch2_build66": {
-      "url": "studio_std66.s2e",
-      "version": "SW2-std-66",
-      "description": "Studio Ultimate Ground-Zero (SW2-std-66): integrates all 12 verified bare-metal upgrades on top of std65 (4s Zero-Drop BLE + Zero-RTT 5ms status + Stage-2 Sapphire soak): (1) kills inherited 0x130CA PWM=0x60 jump (0 downward PWM jumps >2 across 18/18 closed-loop sessions), (2) ADRC v4 observer clock fix (0.74s cadence hold RMSE 1.01 -> 0.35 F, 550 F overshoot 3.31 -> 1.68 F), (3) Stage-2 ready=3 curve slope fix, (4) sxtb slope-wrap fix, (5) SensorCore-200 zero-tear IR pipeline + byte-4 bit-7 capture + 0xEE telemetry, (6) glitch-free atomic TIM2 updates (0 EGR/CCER notches) + hardware 0x60 floor + Down-hold bypass kill, (7) exclusive priority-0 OC NVIC & safe USART3 priority, (8) ADC poll timeout guard, (9) SPI-NOR OTA bounds fix, (10) Eco idle LED dim (+6 to +23 dabs/charge) + 40 ms fast stop + haptic wrap fix + WFI idle, (11) BKP DR39..42 HardFault black box over 0xEA, (12) native 10-point 0xED curves + atomic CRC32 flash saves (20/20 power-cut survivals vs 4/16 torn on std65). Verified 100%: 5/5 ceilings, 29/29 NP byte-identical, 8/8 holds, 14/14 mutants, 94/94 branch labels, 26/26 Unicorn suites (10,222 checks), 18/18 closed-loop sessions. std65 & std64 stay as 1-tap fallbacks.",
-      "mandatory": false,
-      "base": "SW2-261202",
-      "display_name": "Studio · Version 1.14 Ultimate (SensorCore-200 + Zero-OC + Atomic Flash + 10-Pt Curves + Eco)",
-      "level": 66,
-      "beta_only": true,
-      "locked": true,
-      "public": true,
-      "from_bases": [
-        "SW2-260929"
-      ],
-      "from_min_level": 40,
-      "checksum": "685d1dd6d3bffce3b8337ae9728a47324fee2a536003a95c79ce8dbfc61b5154",
-      "size": 192844
-    },
-    "main_switchgo_build61": {
-      "url": "studio_go202_go61.s2e",
-      "version": "SWG-261202-studio61",
-      "target": "main",
-      "description": "Studio Ultimate Ground-Zero Beta (SWG-261202-studio61): 36x cleaner PT1000 sensor pipeline (16x burst + 1/16 Ohm + refined isqrt, 0.025 C worst error vs stock 0.90 C -> 0/90 controller fallbacks vs go60's 89/90, 0.166-0.229 F hold RMSE across 0.5-1.5 LSB noise), 60.0 s not-ready abort + 220 ms silent-mainctl heater cut, MTU-23 2-part 0xED 10-point curves (17/17 pass), 2x finer TIM2 PWM (PSC=0 ARR=161, 600/600 bit-exact), and 0xEE diagnostics. Verified 36/36 NP, 7/7 ceilings, 6/6 mutants, verify_go_image_261202 PASS. Code-gated beta only (Gate 0 physical bootloader copy-length & ADC burst timing check pending; go60/go59 stay as fallbacks).",
-      "mandatory": false,
-      "base": "SWG-261202",
-      "display_name": "Studio · Version 1.6 Ultimate Beta (Switch Go · 36x PT1000 + 60s Safety + MTU-23 10-Pt)",
-      "level": 61,
-      "beta_only": true,
-      "locked": true,
-      "features": [
-        "round_c",
-        "ceiling_650",
-        "integral_clamp",
-        "ready_light",
-        "batt_guard",
-        "tight_ready",
-        "heat_b35",
-        "overshoot_ready",
-        "ready_5f",
-        "per_profile_looks",
-        "look_stays_lit",
-        "cooled_alert",
-        "cold_boot_p1",
-        "os_r5_ready",
-        "v55_thermal"
-      ],
-      "checksum": "1a8c0829d25b769dfd948591ef2e5111813d79914979c3d7714f5aca6e2b2f00",
-      "size": 68516
     }
   }
 }
