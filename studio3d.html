@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Light Studio</title>
+<style>
+@font-face{font-family:Anton;src:url(vendor/fonts/Anton-Regular-latin.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(vendor/fonts/Inter-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(vendor/fonts/Inter-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Inter;src:url(vendor/fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600}
+:root{--a:#00E1ED}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;display:flex;justify-content:center;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+#app{position:relative;width:100%;max-width:460px;height:100dvh;min-height:500px;overflow:hidden;background:#07080c}
+#room{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(26px) saturate(1.15)}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 38%,transparent 42%,rgba(4,5,8,.62) 100%),linear-gradient(transparent 60%,rgba(5,6,9,.8) 82%)}
+#d3{position:absolute;left:0;right:0;top:46px;height:calc(100% - 336px);width:100%;touch-action:none;cursor:grab;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.ui{transition:opacity .25s}
+#app.hush .ui{opacity:.1}
+header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:rgba(255,255,255,.75)}
+#name{font:400 19px/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px}
+#name svg{opacity:.5;transition:transform .2s}#app.looks #name svg{transform:rotate(180deg)}
+.rail{position:absolute;top:calc((100% - 290px)/2 + 20px);transform:translateY(-50%);display:flex;flex-direction:column}
+#stages{left:4px;gap:16px}
+#stages button{width:72px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.6);transition:color .2s}
+#stages i{width:44px;height:44px;border-radius:50%;display:block;transition:box-shadow .2s;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+#stages button.on{color:#fff;font-weight:600}#stages button.on i{box-shadow:0 0 0 3px #0a0b10,0 0 0 5px #fff}
+#stat{min-width:64px;min-height:44px;text-align:left;font-size:14px;font-weight:600;line-height:1.35}
+#stat span{display:flex;align-items:center;gap:5px}#bat{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.65)}
+#undo{margin-left:auto}#name{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 200px)}#name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}#name svg{flex:none}
+#on{position:absolute;top:calc(48px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.6);pointer-events:none}
+#note{font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.65);text-align:center}#note:empty{display:none}
+#opts button[hidden]{display:none}#opts button:disabled{opacity:.35}
+#opts{right:4px;gap:16px}
+#opts button{width:72px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.55);transition:color .2s,opacity .2s}
+#opts i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:.2s}
+#opts button[aria-pressed=true]{color:#fff}#opts button[aria-pressed=true] i{background:#fff;color:#0a0b10}
+#cols{display:flex;justify-content:center;gap:2px;height:44px}
+#cols button{width:44px;height:44px;display:grid;place-items:center}
+#cols i{width:26px;height:26px;border-radius:50%;display:block;transition:.18s;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#cols button.on i{box-shadow:0 0 0 2px #0a0b10,0 0 0 4px #fff}
+#cols .t{font-size:24px;font-weight:300;color:rgba(255,255,255,.6)}
+#fold{height:44px;margin:0 auto -22px;width:120px;display:grid;place-items:center;flex:none}#fold span{width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+#app.fold #cols,#app.fold #row,#app.fold #gal{display:none!important}#app.fold #d3{height:calc(100% - 130px)}#app.fold .rail{top:calc((100% - 84px)/2 + 20px)}
+#app.looks #cols{display:none}
+#pad{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+#row{display:flex;gap:20px;align-items:center}
+#wheel{width:164px;height:164px;flex:none;touch-action:none;cursor:crosshair}
+#side{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#fx{display:flex;align-items:center;justify-content:space-between;margin:0 -8px 2px}
+#fx b{font-weight:600;font-size:17px}
+.sl{display:flex;align-items:center;gap:12px;height:44px;color:rgba(255,255,255,.6)}
+.sl svg{flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,50%),rgba(255,255,255,.2) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-8.5px;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+#go{height:50px;border-radius:25px;background:#fff;color:#0a0b10;font-weight:600;font-size:16px;transition:.2s}
+#go.done{background:rgba(255,255,255,.14);color:#fff}
+#gal{display:none;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:14px 14px 10px;touch-action:pan-x}
+#gal::-webkit-scrollbar{display:none}
+#gal button{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.6);padding:6px 0}
+#gal i{width:56px;height:56px;border-radius:50%;display:block;transition:.2s}
+#gal button.on{color:#fff}#gal button.on i{box-shadow:0 0 0 3px #0a0b10,0 0 0 5px #fff}
+#app.looks #row{display:none}#app.looks #gal{display:flex}
+#err{position:absolute;inset:30% 24px auto;text-align:center;color:#ff9b9b;font-size:14px}
+@media (max-height:619px){html,body{overflow:auto}#pad{gap:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#wheel{width:132px;height:132px}#go{height:44px}#d3{height:calc(100% - 286px)}
+.rail{top:calc((100% - 246px)/2 + 20px)}#stages,#opts{gap:8px}#stages button,#opts button{gap:4px;font-size:12px}#stages i{width:36px;height:36px}#opts i{width:36px;height:36px}}
+@media (max-height:559px){#wheel{width:112px;height:112px}#pad{gap:4px}#d3{height:calc(100% - 260px)}.rail{top:calc((100% - 266px)/2 + 24px)}#stages,#opts{gap:4px}#stages i,#opts i{width:32px;height:32px}}
+input:disabled{opacity:.35}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+<canvas id="room" width="72" height="140" aria-hidden="true"></canvas><div id="vig"></div>
+<canvas id="d3" aria-label="Your device in 3D. Drag to turn it."></canvas>
+<header class="ui"><button id="stat" aria-label="Temperature and charge" tabindex="-1"><span id="tmp"></span><span id="bat"><svg width="20" height="11" viewBox="0 0 20 11" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="16" height="10" rx="2.5"/><path d="M18.5 4v3" stroke-width="1.6" stroke-linecap="round"/><rect x="2" y="2" width="10.7" height="7" rx="1.2" fill="currentColor" stroke="none"/></svg><em style="font-style:normal"></em></span></button>
+<button id="name" aria-expanded="false"><span></span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1.5 6 6.5l5-5"/></svg></button>
+<button class="ic" id="undo" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button><button class="ic" id="close" aria-label="Close Light Studio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+<div id="on" class="ui"></div><nav class="rail ui" id="stages"><button data-k="standby"><i></i>Standby</button><button data-k="heating"><i></i>Heating</button><button data-k="heated"><i></i>Heated</button></nav>
+<div class="rail ui" id="opts" role="group" aria-label="Device settings">
+<button id="fol" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1.500-2 0-5 1-9z"/></svg></i>Follow heat</button>
+<button id="hap" aria-pressed="true"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 9v6M19.500 9v6"/></svg></i>Haptics</button>
+<button id="mir" aria-pressed="true"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></i>Mirror</button>
+<button id="glo" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M6 14a6 6 0 0 1 12 0M12 4v1M4.500 8l.8.6M19.500 8l-.8.6"/></svg></i>Afterglow</button></div>
+<section id="pad"><button id="fold" class="ui" aria-expanded="true" aria-label="Fold the light controls"><span></span></button><div id="cols" class="ui"></div><div id="row"><canvas id="wheel" width="492" height="492" tabindex="0" aria-label="Color wheel"></canvas>
+<div id="side" class="ui"><div id="fx"><button class="ic" id="prev" aria-label="Previous effect">‹</button><b></b><button class="ic" id="next" aria-label="Next effect">›</button></div>
+<label class="sl" id="spd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17a9 9 0 1 1 16 0M12 13l4-5"/></svg><input type="range" min="0" max="100" aria-label="Speed"></label>
+<label class="sl" id="bri"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><input type="range" min="5" max="100" aria-label="Brightness"></label>
+</div></div>
+<div id="gal" class="ui"></div>
+<div id="note" class="ui" role="status"></div><button id="go" class="ui"></button></section>
+<div id="err" role="alert"></div></div>
+<script>
+// one build, one set of files: the page passes its own ?v= stamp on, so an old copy can never be mixed in
+window.STUDIO3D = true;
+["light_engine.js", "device3d_inserts.js", "device3d.js", "device3d_go.js", "studio3d.js"].forEach(function (f) { document.write('<script src="' + f + location.search + '"><\/script>'); });
+</script></body></html>
