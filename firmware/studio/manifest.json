@@ -812,6 +812,24 @@
       "from_min_level": 40,
       "checksum": "b7ece6caea807501f75fc3e3353f00de38492fbfc5f07008d162aa0957b250a5",
       "size": 192844
+    },
+    "main_switch2_build70": {
+      "url": "studio_std70.s2e",
+      "version": "SW2-std-70",
+      "description": "Studio 70 (Light Studio Cohesion + FastRead + 2-Flash Cooling Alert): full per-profile Standby/Heating/Heated Light Studio Cohesion (zero stray stock red/green flashes), 2-flash Cooling Alert below 200 F, 8-byte untorn phase-locked IR reader (17 ms avg / 26 ms max delivery lag vs 71/223 ms stock, 0 torn reads), and +/-0.08 F tenths-of-C target precision on top of Studio 64 Zero-OC. Full boot-gate + combined Unicorn verified.",
+      "mandatory": false,
+      "base": "SW2-261202",
+      "display_name": "Studio · Version 1.13 (Light Cohesion + FastRead + 2-Flash Cooling)",
+      "level": 70,
+      "beta_only": true,
+      "locked": true,
+      "public": true,
+      "from_bases": [
+        "SW2-260929"
+      ],
+      "from_min_level": 40,
+      "checksum": "038fa5c42559910fc537d7bac68f23f189b8371e9003a3301d7029c91307b3e2",
+      "size": 192844
     }
   }
 }
