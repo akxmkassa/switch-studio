@@ -1,4 +1,5 @@
 # Changelog
+## Lights match the ring, live preview on Switch 2 build 70 (Amethyst no longer shows Cobalt), steadier connection and faster Start — 2026-12-28
 ## Version 1 UI/UX Polish, Real-Time 3D Sync, & Debloat — 2026-12-04
 ## Profile cards scroll cleanly, and a tidier Firmware section — 2026-12-04
 ## A shorter Settings screen and a clearer hint on Home — 2026-12-04
