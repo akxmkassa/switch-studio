@@ -23,7 +23,9 @@ header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;ju
 #name svg{opacity:.5;transition:transform .2s}#app.looks #name svg{transform:rotate(180deg)}
 .rail{position:absolute;top:calc((100% - 290px)/2 + 20px);transform:translateY(-50%);display:flex;flex-direction:column}
 #stages{left:4px;gap:16px}
+#stages.four{gap:10px}
 #stages button{width:72px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.6);transition:color .2s}
+#stages button[hidden]{display:none}
 #stages i{width:44px;height:44px;border-radius:50%;display:block;transition:box-shadow .2s;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 #stages button.on{color:#fff;font-weight:600}#stages button.on i{box-shadow:0 0 0 3px #0a0b10,0 0 0 5px #fff}
 #stat{min-width:64px;min-height:44px;text-align:left;font-size:14px;font-weight:600;line-height:1.35}
@@ -67,8 +69,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 #app.looks #row{display:none}#app.looks #gal{display:flex}
 #err{position:absolute;inset:30% 24px auto;text-align:center;color:#ff9b9b;font-size:14px}
 @media (max-height:619px){html,body{overflow:auto}#pad{gap:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#wheel{width:132px;height:132px}#go{height:44px}#d3{height:calc(100% - 286px)}
-.rail{top:calc((100% - 246px)/2 + 20px)}#stages,#opts{gap:8px}#stages button,#opts button{gap:4px;font-size:12px}#stages i{width:36px;height:36px}#opts i{width:36px;height:36px}}
+.rail{top:calc((100% - 246px)/2 + 20px)}#stages,#opts{gap:8px}#stages.four{gap:6px}#stages button,#opts button{gap:4px;font-size:12px}#stages i{width:36px;height:36px}#opts i{width:36px;height:36px}}
 @media (max-height:559px){#wheel{width:112px;height:112px}#pad{gap:4px}#d3{height:calc(100% - 260px)}.rail{top:calc((100% - 266px)/2 + 24px)}#stages,#opts{gap:4px}#stages i,#opts i{width:32px;height:32px}}
+@media (max-height:499px){#d3{touch-action:pan-y}}
 input:disabled{opacity:.35}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -78,7 +81,7 @@ input:disabled{opacity:.35}
 <header class="ui"><button id="stat" aria-label="Temperature and charge" tabindex="-1"><span id="tmp"></span><span id="bat"><svg width="20" height="11" viewBox="0 0 20 11" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="16" height="10" rx="2.5"/><path d="M18.5 4v3" stroke-width="1.6" stroke-linecap="round"/><rect x="2" y="2" width="10.7" height="7" rx="1.2" fill="currentColor" stroke="none"/></svg><em style="font-style:normal"></em></span></button>
 <button id="name" aria-expanded="false"><span></span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1.5 6 6.5l5-5"/></svg></button>
 <button class="ic" id="undo" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button><button class="ic" id="close" aria-label="Close Light Studio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-<div id="on" class="ui"></div><nav class="rail ui" id="stages"><button data-k="standby"><i></i>Standby</button><button data-k="heating"><i></i>Heating</button><button data-k="heated"><i></i>Heated</button></nav>
+<div id="on" class="ui"></div><nav class="rail ui" id="stages"><button data-k="standby"><i></i>Standby</button><button data-k="heating"><i></i>Heating</button><button data-k="heated"><i></i>Heated</button><button data-k="cooldown" hidden><i></i>Cooling</button></nav>
 <div class="rail ui" id="opts" role="group" aria-label="Device settings">
 <button id="fol" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1.500-2 0-5 1-9z"/></svg></i>Follow heat</button>
 <button id="hap" aria-pressed="true"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 9v6M19.500 9v6"/></svg></i>Haptics</button>
