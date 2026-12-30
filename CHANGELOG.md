@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: Start and Save work again when one preset frame goes missing while connecting — 2026-12-30
 ## Switch Go reliability & 3D Light Studio: full dump wait with zero blind starts, canonical 6-pt curves, 4-stage Go 3D Light Studio, no green fallbacks — 2026-12-28
 ## Lights match the ring, live preview on Switch 2 build 70 (Amethyst no longer shows Cobalt), steadier connection and faster Start — 2026-12-28
 ## Version 1 UI/UX Polish, Real-Time 3D Sync, & Debloat — 2026-12-04
