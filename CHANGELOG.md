@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: after a dab the ring goes back to your Standby look instead of solid green — 2026-12-30
 ## Switch Go: custom curves save and start again (no more "kept a different curve" over a 1 °F rounding) — 2026-12-30
 ## Switch Go: back to the connection that worked on 12-28 while the new one is finished — 2026-12-30
 ## Switch Go: Start and Save work again when one preset frame goes missing while connecting — 2026-12-30
