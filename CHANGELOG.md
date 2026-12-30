@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: custom curves save and start again (no more "kept a different curve" over a 1 °F rounding) — 2026-12-30
 ## Switch Go: back to the connection that worked on 12-28 while the new one is finished — 2026-12-30
 ## Switch Go: Start and Save work again when one preset frame goes missing while connecting — 2026-12-30
 ## Switch Go reliability & 3D Light Studio: full dump wait with zero blind starts, canonical 6-pt curves, 4-stage Go 3D Light Studio, no green fallbacks — 2026-12-28
