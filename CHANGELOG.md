@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: stop connect/drop loops, add auto-connect/reconnect, rescue dark/locked lights, reliable custom curves, and faster app cache updates — 2026-12-30
 ## Switch Go: after a dab the ring goes back to your Standby light (no more solid green or dark ring) — 2026-12-30
 ## Switch Go: custom curves save and start again (no more "kept a different curve" over a 1 °F rounding) — 2026-12-30
 ## Switch Go: back to the connection that worked on 12-28 while the new one is finished — 2026-12-30
