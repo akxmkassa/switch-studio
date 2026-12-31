@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: lights fix, Standby Off, live light preview, and verified curve saves — 2026-12-30
 ## Switch Go: stop random disconnects after serial read, fix infinite wait-to-report, fix Settings Check for updates, and eliminate remaining dark-ring/quota edge cases — 2026-12-30
 ## Switch Go: stop connect/drop loops, add auto-connect/reconnect, rescue dark/locked lights, reliable custom curves, and faster app cache updates — 2026-12-30
 ## Switch Go: after a dab the ring goes back to your Standby light (no more solid green or dark ring) — 2026-12-30

@@ -830,6 +830,37 @@
       "from_min_level": 40,
       "checksum": "038fa5c42559910fc537d7bac68f23f189b8371e9003a3301d7029c91307b3e2",
       "size": 192844
+    },
+    "main_switchgo_build65": {
+      "url": "studio_go202_go65.s2e",
+      "version": "SWG-261202-studio65",
+      "target": "main",
+      "description": "Studio Go 65 (SWG-261202-studio65): replaces Go build 60 (Version 1.8). Fixes the restart on app light frames, adds Standby Off and per-profile Standby / Heating / Heated / Cooling looks with live preview, verified curve saves, 10-point curves, Precise Hold, Hot Drop and fault read-out, and answers the app faster on connect. All 650 F limits unchanged. 68,400 B. Tested in emulation only (REAL n=0); code-gated test build.",
+      "mandatory": false,
+      "base": "SWG-261202",
+      "display_name": "Studio · Go 65 (Switch Go)",
+      "level": 65,
+      "beta_only": true,
+      "locked": true,
+      "features": [
+        "round_c",
+        "ceiling_650",
+        "integral_clamp",
+        "ready_light",
+        "batt_guard",
+        "tight_ready",
+        "heat_b35",
+        "overshoot_ready",
+        "ready_5f",
+        "per_profile_looks",
+        "look_stays_lit",
+        "cooled_alert",
+        "cold_boot_p1",
+        "os_r5_ready",
+        "v55_thermal"
+      ],
+      "checksum": "88a801316cb275fde6a9c791ec8cb60c4c2d74833b7e05516bd2b07bffdbcb54",
+      "size": 68400
     }
   }
 }
