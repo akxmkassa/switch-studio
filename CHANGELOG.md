@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: much faster curve start, lights per profile in the editor, clearer Wait for Heat, steadier reconnect — 2027-01-01
 ## Switch Go: the newest Go firmware is withdrawn while a heat-up problem is fixed — 2026-12-31
 ## Switch Go: lights fix, Standby Off, live light preview, and verified curve saves — 2026-12-30
 ## Switch Go: stop random disconnects after serial read, fix infinite wait-to-report, fix Settings Check for updates, and eliminate remaining dark-ring/quota edge cases — 2026-12-30
