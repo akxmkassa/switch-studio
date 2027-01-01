@@ -1,4 +1,5 @@
 # Changelog
+## Switch Go: the newest Go firmware is back, with heat control unchanged from the previous one — 2027-01-01
 ## Switch Go: much faster curve start, lights per profile in the editor, clearer Wait for Heat, steadier reconnect — 2027-01-01
 ## Switch Go: the newest Go firmware is withdrawn while a heat-up problem is fixed — 2026-12-31
 ## Switch Go: lights fix, Standby Off, live light preview, and verified curve saves — 2026-12-30
